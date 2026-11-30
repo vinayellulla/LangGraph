@@ -5,6 +5,9 @@ from langchain_ollama import ChatOllama
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph.message import add_messages
 from dotenv import load_dotenv
+from langchain_core.messages import HumanMessage
+
+
 
 
 load_dotenv()
@@ -33,5 +36,14 @@ graph.add_edge(START, "chat_node")
 graph.add_edge("chat_node", END)
 
 chatbot = graph.compile(checkpointer=checkpointer)
+
+CONFIG = {'configurable':{'thread_id':"thread_1"}}
+
+
+response = chatbot.invoke({'messages':[HumanMessage(content='Hi My name is Ellulla')]}, config=CONFIG)
+
+
+print(chatbot.get_state(config=CONFIG).values)
+
 
 print("Executed")
