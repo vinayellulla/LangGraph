@@ -15,12 +15,12 @@ from langchain_huggingface import HuggingFaceEmbeddings
 
 load_dotenv()
 
-os.environ["LANGCHAIN_PROJECT"] = 'RAG_2'
+os.environ["LANGCHAIN_PROJECT"] = 'RAG_2' 
 
 
 PDF_PATH = "LangSmith/AI_Engineering.pdf"
 
-# client = InferenceClient(
+# client = InferenceClient(you
 #     provider="hf-inference",
 #     api_key=os.getenv("HUGGINGFACEHUB_API_TOKEN")
 # )

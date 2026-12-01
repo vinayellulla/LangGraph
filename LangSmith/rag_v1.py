@@ -13,7 +13,9 @@ from langchain_huggingface import HuggingFaceEmbeddings
 load_dotenv()
 
 
-os.environ["LANGCHAIN_PROJECT"] = 'RAG_1' 
+print("Tracing:", os.getenv("LANGSMITH_TRACING"))
+print("API key:", bool(os.getenv("LANGSMITH_API_KEY")))
+print("Project:", os.getenv("LANGSMITH_PROJECT"))
 
 
 PDF_PATH = "LangSmith/AI_Engineering.pdf"
