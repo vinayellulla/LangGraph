@@ -1,7 +1,9 @@
 import streamlit as st
-from langgraph_backend import chatbot_2
+from langgraph_tool_backend import chatbot
 from langchain_core.messages import HumanMessage, AIMessage
 import uuid
+import os
+
 
 
 def generate_thread_id():
@@ -22,7 +24,7 @@ def add_thread(thread_id):
 
 
 def load_conversation(thread_id):
-    state = chatbot_2.get_state(config={'configurable': {'thread_id': thread_id}})
+    state = chatbot.get_state(config={'configurable': {'thread_id': thread_id}})
     # Check if messages key exists in state values, return empty list if not
     return state.values.get('messages', [])
 
@@ -65,6 +67,39 @@ for thread_id in st.session_state['chat_threads'][::-1]:
             temp_messages.append({'role':role,'content':msg.content})
 
         st.session_state['message_history'] = temp_messages
+
+
+# loading the conversation history
+for message in st.session_state['message_history']:
+    with st.chat_message(message['role']):
+        st.text(message['content'])
+
+
+user_input = st.chat_input('Type here')
+
+if user_input:
+
+    st.session_state['message_history'].append({'role': 'user', 'content': user_input})
+    with st.chat_message('user'):
+        st.text(user_input)
+
+    CONFIG = {'configurable': {'thread_id': st.session_state['thread_id']}}
+
+     # first add the message to message_history
+    with st.chat_message("assistant"):
+        def ai_only_stream():
+            for message_chunk, metadata in chatbot_2.stream(
+                {"messages": [HumanMessage(content=user_input)]},
+                config=CONFIG,
+                stream_mode="messages"
+            ):
+                if isinstance(message_chunk, AIMessage):
+                    # yield only assistant tokens
+                    yield message_chunk.content
+
+        ai_message = st.write_stream(ai_only_stream())
+
+    st.session_state['message_history'].append({'role': 'assistant', 'content': ai_message})
 
 
 
