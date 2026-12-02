@@ -5,3 +5,7 @@
 .venv/
 __pycache__/
 *.pyc
+AI_Engineering.pdf
+chatbot.db
+chatbot.db-shm
+chatbot.db-wal
